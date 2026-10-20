@@ -4,18 +4,8 @@
 	 ========================================= */
 
 :root {
-		/* Page and surface backgrounds */
-		--bg-page: #0b1220;
-		--bg-header: #0e1625;
-		--bg-card: #111a29;
-		--bg-input: #111b2b;
-		--bg-panel: #111827;
-		--bg-deep: #0a1220;
-		--bg-chart: #0d1727;
-		--bg-raised: #172234;
-		--bg-raised-alt: #182334;
-		--bg-control: #1b2739;
-		--bg-hover: #223047;
+		/* Shared background */
+		--bg-color: #0b1220;
 
 		/* Borders */
 		--border-color: #2a374b;
@@ -62,7 +52,7 @@
 
 body {
 		margin: 0;
-		background: var(--bg-page);
+		background: var(--bg-color);
 		color: var(--text-primary);
 		font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -80,7 +70,7 @@ a {
 .topbar {
 		height: 72px;
 		border-bottom: 1px solid var(--border-color);
-		background: var(--bg-header);
+		background: var(--bg-color);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -163,7 +153,7 @@ main {
 .editor input,
 .editor select,
 .editor textarea {
-		background: var(--bg-input);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		color: #eef3fb;
 		border-radius: 10px;
@@ -192,7 +182,7 @@ main {
 }
 
 .card {
-		background: var(--bg-card);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		border-radius: var(--radius-large);
 		padding: 14px 14px 13px;
@@ -208,7 +198,7 @@ main {
 .imagebox {
 		height: 160px;
 		border-radius: 12px;
-		background: var(--bg-deep);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		display: flex;
 		align-items: center;
@@ -249,7 +239,7 @@ main {
 }
 
 .stats {
-		background: var(--bg-deep);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		border-radius: 9px;
 		padding: 8px 7px;
@@ -389,7 +379,7 @@ main {
 }
 
 .item-panel {
-		background: var(--bg-panel);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		border-radius: 18px;
 		padding: 24px;
@@ -406,7 +396,7 @@ main {
 .item-hero-image {
 		width: 96px;
 		height: 96px;
-		background: var(--bg-deep);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		border-radius: 12px;
 		display: flex;
@@ -479,7 +469,7 @@ main {
 		display: inline-flex;
 		align-items: center;
 		border: 1px solid var(--border-color);
-		background: var(--bg-raised);
+		background: var(--bg-color);
 		border-radius: 6px;
 		padding: 3px 9px;
 		font-size: 12px;
@@ -513,7 +503,7 @@ main {
 
 .detail-tab {
 		border: 1px solid var(--border-color);
-		background: var(--bg-raised);
+		background: var(--bg-color);
 		color: #9daabd;
 		border-radius: 11px;
 		padding: 11px 14px;
@@ -530,7 +520,7 @@ main {
 .detail-tab.active {
 		background: linear-gradient(#ffc51a, #ffb400);
 		border-color: #ffca2b;
-		color: var(--bg-panel);
+		color: var(--bg-color);
 		box-shadow: 0 8px 22px rgba(255, 190, 0, 0.15);
 }
 
@@ -562,7 +552,7 @@ main {
 }
 
 .range {
-		background: var(--bg-control);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		color: #d1d8e3;
 		border-radius: 5px;
@@ -573,7 +563,7 @@ main {
 }
 
 .range.active {
-		background: #344154;
+		background: var(--bg-color);
 		color: var(--text-white);
 }
 
@@ -585,7 +575,7 @@ main {
 .chart-wrap {
 		position: relative;
 		height: 330px;
-		background: var(--bg-chart);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		border-radius: 9px;
 		overflow: hidden;
@@ -610,7 +600,7 @@ main {
 
 .chart-point {
 		fill: #2bd5d0;
-		stroke: var(--bg-chart);
+		stroke: var(--bg-color);
 		stroke-width: 3;
 		cursor: pointer;
 }
@@ -640,7 +630,7 @@ main {
 		padding: 8px 10px;
 		border: 1px solid var(--border-color);
 		border-radius: 8px;
-		background: #101b2c;
+		background: var(--bg-color);
 		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
@@ -666,7 +656,7 @@ main {
 		display: block;
 		width: max-content;
 		margin: 16px 0 0 auto;
-		background: #182436;
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		border-radius: 11px;
 		padding: 10px 18px;
@@ -675,7 +665,7 @@ main {
 }
 
 .close-detail:hover {
-		background: var(--bg-hover);
+		background: var(--bg-color);
 }
 
 
@@ -687,7 +677,7 @@ main {
 .editor {
 		max-width: 620px;
 		margin: 70px auto;
-		background: var(--bg-card);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		border-radius: 16px;
 		padding: 28px;
@@ -747,7 +737,7 @@ button {
 }
 
 .button.secondary {
-		background: #26344a;
+		background: var(--bg-color);
 }
 
 .button.small,
@@ -769,7 +759,7 @@ button {
 		width: 140px;
 		height: 140px;
 		object-fit: contain;
-		background: var(--bg-deep);
+		background: var(--bg-color);
 		border-radius: 10px;
 		border: 1px solid var(--border-color);
 }
@@ -789,7 +779,7 @@ button {
 .admin-search input {
 		flex: 1;
 		min-width: 0;
-		background: var(--bg-card);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		color: #eef3fb;
 		border-radius: 10px;
@@ -815,7 +805,7 @@ button {
 }
 
 .admin-stats div {
-		background: var(--bg-card);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		border-radius: 12px;
 		padding: 18px;
@@ -838,7 +828,7 @@ button {
 
 .admin-table {
 		margin-top: 20px;
-		background: var(--bg-card);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		border-radius: 14px;
 		overflow: hidden;
@@ -866,7 +856,7 @@ button {
 .admin-thumb {
 		width: 52px;
 		height: 52px;
-		background: var(--bg-deep);
+		background: var(--bg-color);
 		border-radius: 8px;
 		display: flex;
 		align-items: center;
@@ -912,7 +902,7 @@ button {
 .trade-side {
 		min-height: 205px;
 		cursor: pointer;
-		background: var(--bg-card);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		border-radius: 14px;
 		transition: border-color 0.15s, box-shadow 0.15s;
@@ -988,7 +978,7 @@ button {
 		min-height: 160px;
 		padding: 10px 8px;
 		border: 1px solid var(--border-color);
-		background: var(--bg-raised-alt);
+		background: var(--bg-color);
 		border-radius: 10px;
 		color: #eef3fb;
 		display: flex;
@@ -1053,7 +1043,7 @@ button {
 		width: 26px;
 		height: 26px;
 		padding: 0;
-		background: #24344a;
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		color: #eef3fb;
 		border-radius: 6px;
@@ -1063,7 +1053,7 @@ button {
 }
 
 .qty-controls button:hover {
-		background: #30435d;
+		background: var(--bg-color);
 }
 
 .qty-input {
@@ -1071,7 +1061,7 @@ button {
 		height: 26px;
 		padding: 0 4px;
 		text-align: center;
-		background: #0f1827;
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		color: #eef3fb;
 		border-radius: 6px;
@@ -1145,7 +1135,7 @@ button {
 		padding: 8px 16px;
 		border: 1px solid var(--border-color);
 		border-radius: 999px;
-		background: var(--bg-raised);
+		background: var(--bg-color);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -1172,7 +1162,7 @@ button {
 
 .trade-result.fair {
 		border-color: var(--border-color);
-		background: var(--bg-raised);
+		background: var(--bg-color);
 		color: #e5eaf2;
 }
 
@@ -1201,7 +1191,7 @@ button {
 
 .catalog-toolbar input,
 .catalog-toolbar select {
-		background: var(--bg-input);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		color: #eef3fb;
 		border-radius: 10px;
@@ -1215,7 +1205,7 @@ button {
 }
 
 .catalog-toggle {
-		background: #1b2a40;
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		color: #dbe5f1;
 		border-radius: 8px;
@@ -1255,7 +1245,7 @@ button {
 		min-height: 145px;
 		padding: 12px 8px 10px;
 		border: 1px solid var(--border-color);
-		background: var(--bg-raised-alt);
+		background: var(--bg-color);
 		border-radius: 10px;
 		color: #eef3fb;
 		display: flex;
@@ -1315,7 +1305,7 @@ button {
 
 .account-panel {
 		margin: 0 0 20px;
-		background: var(--bg-card);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		border-radius: 14px;
 		padding: 20px;
@@ -1342,7 +1332,7 @@ button {
 
 .account-create-form input,
 .inline-password input {
-		background: var(--bg-input);
+		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		color: #eef3fb;
 		border-radius: 10px;
@@ -1390,7 +1380,7 @@ button {
 .account-badge {
 		padding: 7px 10px;
 		border-radius: 999px;
-		background: var(--bg-raised);
+		background: var(--bg-color);
 		color: #dbe5f1;
 		font-size: 12px;
 		font-weight: 800;
@@ -1498,7 +1488,7 @@ button {
 }
 
 .audit-header {
-		background: #0d1726;
+		background: var(--bg-color);
 		color: #8fa0b7;
 		font-size: 11px;
 		font-weight: 800;
@@ -1676,7 +1666,7 @@ button {
 				flex-direction: column;
 				width: 100%;
 				box-sizing: border-box;
-				background: var(--bg-header);
+				background: var(--bg-color);
 				border-bottom: 1px solid var(--border-color);
 				padding: 6px 0 10px;
 		}
@@ -1697,7 +1687,7 @@ button {
 
 		body > .mobile-nav a:hover {
 				color: var(--text-white);
-				background: #111d2f;
+				background: var(--bg-color);
 		}
 
 		body > .mobile-nav .discord-link {
