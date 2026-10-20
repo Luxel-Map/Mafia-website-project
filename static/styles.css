@@ -134,6 +134,10 @@ main {
 		margin-bottom: 22px;
 }
 
+.toolbar:first-child {
+	border: 0 10px 10px 0;
+}
+
 .toolbar input,
 .toolbar select,
 .auth input,
@@ -143,18 +147,26 @@ main {
 		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		color: var(--text);
-		border-radius: 10px;
 		padding: 12px 14px;
 		outline: none;
+		border-radius: 0px;
 }
 
 .toolbar input {
-		flex: 1;
-		min-width: 220px;
+	flex: 1;
+	min-width: 220px;
 }
 
 .toolbar select {
-		min-width: 160px;
+	min-width: 160px;
+}
+
+#search {
+	border-radius: 10px 0 0 10px;
+}
+
+#sort {
+	border-radius: 0 10px 10px 0;
 }
 
 
@@ -1167,21 +1179,16 @@ button {
 		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		color: var(--text);
-		border-radius: 10px;
 		padding: 12px 14px;
 		outline: none;
 }
 
-.catalog-toolbar .catalog-left {
-		border-radius: 10px 0 0 10px;
+.catalog-toolbar input {
+	border-radius: 10px 0 0 10px !important;
 }
 
-.catalog-toolbar .catalog-center {
-		border-radius: 0;
-}
-
-.catalog-toolbar .catalog-right {
-		border-radius: 0 10px 10px 0;
+.catalog-toolbar select {
+	border-radius: 0px;
 }
 
 .catalog-toolbar input:focus,
@@ -1198,6 +1205,7 @@ button {
 		font-weight: 800;
 		cursor: pointer;
 		white-space: nowrap;
+		border-radius: 0 10px 10px 0 !important;
 }
 
 .catalog-toggle.active {
