@@ -1148,30 +1148,49 @@ button {
 
 .catalog-toolbar {
 		display: grid;
-		grid-template-columns: 1fr 140px auto;
-		gap: 10px;
+		grid-template-columns: minmax(0, 1fr) 140px auto;
+		gap: 0;
 }
 
 .catalog-toolbar input,
 .catalog-toolbar select {
+		min-width: 0;
+		min-height: 44px;
 		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		color: var(--text);
-		border-radius: 10px;
+		border-radius: 0;
 		padding: 12px 14px;
 		outline: none;
+}
+
+.catalog-toolbar .catalog-left {
+		border-radius: 10px 0 0 10px;
+}
+
+.catalog-toolbar .catalog-center,
+.catalog-toolbar .catalog-right {
+		margin-left: -1px;
+}
+
+.catalog-toolbar .catalog-right {
+		border-radius: 0 10px 10px 0;
 }
 
 .catalog-toolbar input:focus,
 .catalog-toolbar select:focus {
 		border-color: var(--border-color);
+		position: relative;
+		z-index: 1;
 }
 
 .catalog-toggle {
+		min-width: 0;
+		min-height: 44px;
 		background: var(--bg-color);
 		border: 1px solid var(--border-color);
 		color: var(--text);
-		border-radius: 8px;
+		border-radius: 0;
 		padding: 10px 13px;
 		font-weight: 800;
 		cursor: pointer;
@@ -1564,12 +1583,7 @@ button {
 		}
 
 		.catalog-toolbar {
-				grid-template-columns: 1fr 150px;
-		}
-
-		.catalog-toggle {
-				grid-column: 1 / -1;
-				justify-self: start;
+				grid-template-columns: minmax(0, 1fr) 120px auto;
 		}
 
 		.catalog-grid {
@@ -1767,11 +1781,7 @@ button {
 		}
 
 		.catalog-toolbar {
-				grid-template-columns: 1fr;
-		}
-
-		.catalog-toggle {
-				grid-column: auto;
+				grid-template-columns: minmax(0, 1fr) 104px auto;
 		}
 
 		.catalog-grid {
