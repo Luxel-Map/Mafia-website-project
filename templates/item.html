@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block content %}
+<div class="item-page">
+  <a class="back" href="{{ url_for('values') }}">← Back to values</a>
+
+  <section class="item-panel">
+    <div class="item-summary">
+      <div class="item-hero-image">
+        {% if item.image %}
+          <img src="{{ item.image }}" alt="{{ item.name }}">
+        {% else %}
+          <div class="noimage">NO IMAGE</div>
+        {% endif %}
+      </div>
+
+      <div class="item-main">
+        <h1 class="rarity-{{ item.rarity|lower }}">{{ item.name }}</h1>
+
+        <div class="meta-grid">
+          <div><span>Value</span><strong>{{ item.value|number }}</strong></div>
+          <div><span>Origin</span><strong>{{ item.origin or '—' }}</strong></div>
+          <div><span>Rarity</span><strong>{{ item.rarity }}</strong></div>
+          <div><span>Circulation</span><strong>{{ item.circulation|number }}</strong></div>
+          <div><span>Stability</span><strong class="stability-{{ item.stability|lower }}">{{ item.stability }}</strong></div>
+          <div><span>Est.</span><strong>{{ item.estimated_value or '—' }}</strong></div>
+          <div class="type-row"><span>Type</span><strong class="type-value">{{ item.type }}</strong></div>
+        </div>
+
+        {% if item.description %}
+          <p class="item-description">{{ item.description }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="tab-panel active" id="tab-graph" role="tabpanel">
+      <div class="chart-toolbar">
+        <div class="chart-range" role="group" aria-label="Graph time range">
+          <button class="range active" data-range="1w">1W</button>
+          <button class="range" data-range="1m">1M</button>
+          <button class="range" data-range="3m">3M</button>
+          <button class="range" data-range="6m">6M</button>
+          <button class="range" data-range="1y">1Y</button>
+          <button class="range" data-range="all">All</button>
+        </div>
+        <span class="chart-caption">Value history</span>
+      </div>
+
+      <div class="chart-wrap">
+        <svg id="value-chart" viewBox="0 0 900 330" preserveAspectRatio="none" aria-label="Value history graph">
+          <defs>
+            <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2bd5d0" stop-opacity="0.24"></stop>
+              <stop offset="100%" stop-color="#2bd5d0" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <g id="chart-grid"></g>
+          <path id="chart-area" fill="url(#chart-fill)" stroke="none"></path>
+          <path id="chart-line" fill="none" stroke="#2bd5d0" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+          <g id="chart-points"></g>
+          <g id="chart-labels"></g>
+        </svg>
+        <div id="chart-empty" class="chart-empty" hidden>No value history yet</div>
+        <div id="chart-range-empty" class="chart-empty" hidden>No value history in this range</div>
+        <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+      </div>
+    </div>
+
+    <a class="close-detail" href="{{ url_for('values') }}">Close</a>
+  </section>
+</div>
+
+<script>
+const chartData = {{ chart_points|tojson }};
+const svg = document.querySelector('#value-chart');
+const line = document.querySelector('#chart-line');
+const area = document.querySelector('#chart-area');
+const grid = document.querySelector('#chart-grid');
+const labels = document.querySelector('#chart-labels');
+const pointGroup = document.querySelector('#chart-points');
+const empty = document.querySelector('#chart-empty');
+const tooltip = document.querySelector('#chart-tooltip');
+const ranges = [...document.querySelectorAll('.range')];
+
+function parseDate(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return new Date(NaN);
+  const normalized = raw.includes('T') ? raw : raw.replace(' ', 'T');
+  const d = new Date(/(?:Z|[+-]\d\d:\d\d)$/.test(normalized) ? normalized : normalized + 'Z');
+  return d;
+}
+
+function formatDate(value, range) {
+  const d = parseDate(value);
+  if (Number.isNaN(d.getTime())) return '';
+  if (range === '1w') {
+    return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: range === 'all' ? 'numeric' : undefined });
+}
+
+function formatValue(value) {
+  return Math.round(Number(value)).toLocaleString();
+}
+
+function rangeDays(range) {
+  return ({'1w': 7, '1m': 30, '3m': 90, '6m': 180, '1y': 365}[range] || null);
+}
+
+function filterPoints(range) {
+  if (!chartData.length || range === 'all') return chartData;
+  const days = rangeDays(range);
+  const newest = parseDate(chartData[chartData.length - 1].date).getTime();
+  if (!days || Number.isNaN(newest)) return chartData;
+  const cutoff = newest - days * 86400000;
+  return chartData.filter(p => parseDate(p.date).getTime() >= cutoff);
+}
+
+function drawChart(range = '1w') {
+  const points = filterPoints(range);
+  const W = 900, H = 330;
+  const left = 62, right = 16, top = 18, bottom = 46;
+  const plotW = W - left - right, plotH = H - top - bottom;
+
+  grid.innerHTML = '';
+  labels.innerHTML = '';
+  pointGroup.innerHTML = '';
+  tooltip.hidden = true;
+  line.setAttribute('d', '');
+  area.setAttribute('d', '');
+  empty.hidden = chartData.length !== 0;
+  document.querySelector('#chart-range-empty').hidden = chartData.length === 0 || points.length !== 0;
+
+  if (!points.length) return;
+
+  let min = Math.min(...points.map(p => Number(p.value)));
+  let max = Math.max(...points.map(p => Number(p.value)));
+  if (!Number.isFinite(min) || !Number.isFinite(max)) {
+    empty.hidden = false;
+    document.querySelector('#chart-range-empty').hidden = true;
+    return;
+  }
+  if (min === max) {
+    const pad = Math.max(1, Math.abs(min) * 0.08);
+    min -= pad;
+    max += pad;
+  } else {
+    const pad = (max - min) * 0.12;
+    min -= pad;
+    max += pad;
+  }
+
+  const times = points.map(p => parseDate(p.date).getTime()).filter(Number.isFinite);
+  let timeMin = Math.min(...times);
+  let timeMax = Math.max(...times);
+  const days = rangeDays(range);
+  if (range !== 'all' && days) {
+    timeMax = Date.now();
+    timeMin = timeMax - days * 86400000;
+  }
+  if (timeMin === timeMax) {
+    timeMin -= 12 * 3600000;
+    timeMax += 12 * 3600000;
+  }
+
+  const x = i => {
+    const t = parseDate(points[i].date).getTime();
+    return left + ((t - timeMin) / (timeMax - timeMin)) * plotW;
+  };
+  const y = value => top + (1 - (value - min) / (max - min)) * plotH;
+
+  for (let i = 0; i <= 5; i++) {
+    const gy = top + (i / 5) * plotH;
+    const value = max - ((max - min) * i / 5);
+    const lineEl = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    lineEl.setAttribute('x1', left);
+    lineEl.setAttribute('x2', W - right);
+    lineEl.setAttribute('y1', gy);
+    lineEl.setAttribute('y2', gy);
+    lineEl.setAttribute('class', 'chart-grid-line');
+    grid.appendChild(lineEl);
+
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    text.setAttribute('x', left - 10);
+    text.setAttribute('y', gy + 4);
+    text.setAttribute('text-anchor', 'end');
+    text.setAttribute('class', 'chart-axis-label');
+    text.textContent = formatValue(value);
+    labels.appendChild(text);
+  }
+
+  const d = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${y(Number(p.value))}`).join(' ');
+  const areaD = `${d} L ${x(points.length - 1)} ${top + plotH} L ${x(0)} ${top + plotH} Z`;
+  line.setAttribute('d', d);
+  area.setAttribute('d', areaD);
+
+  const labelTimes = [timeMin, timeMin + (timeMax - timeMin) / 2, timeMax];
+  labelTimes.forEach((timestamp, i) => {
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    const tx = left + (i / 2) * plotW;
+    text.setAttribute('x', tx);
+    text.setAttribute('y', H - 13);
+    text.setAttribute('text-anchor', i === 0 ? 'start' : i === 2 ? 'end' : 'middle');
+    text.setAttribute('class', 'chart-axis-label');
+    text.textContent = formatDate(new Date(timestamp).toISOString(), range);
+    labels.appendChild(text);
+  });
+
+  points.forEach((point, i) => {
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', x(i));
+    circle.setAttribute('cy', y(Number(point.value)));
+    circle.setAttribute('r', i === points.length - 1 ? '5' : '3');
+    circle.setAttribute('class', 'chart-point');
+    circle.setAttribute('tabindex', '0');
+    circle.setAttribute('aria-label', `${formatDate(point.date, range)}: ${formatValue(point.value)}`);
+    const showTooltip = (event) => {
+      const rect = svg.getBoundingClientRect();
+      const clientX = event.touches ? event.touches[0].clientX : event.clientX;
+      const clientY = event.touches ? event.touches[0].clientY : event.clientY;
+      tooltip.innerHTML = `<strong>${formatValue(point.value)}</strong><span>${formatDate(point.date, range)}</span>`;
+      tooltip.hidden = false;
+      const tx = clientX - rect.left + 12;
+      const ty = clientY - rect.top - 52;
+      tooltip.style.left = `${Math.max(8, Math.min(tx, rect.width - 150))}px`;
+      tooltip.style.top = `${Math.max(8, ty)}px`;
+    };
+    circle.addEventListener('mouseenter', showTooltip);
+    circle.addEventListener('mousemove', showTooltip);
+    circle.addEventListener('mouseleave', () => { tooltip.hidden = true; });
+    circle.addEventListener('focus', showTooltip);
+    circle.addEventListener('blur', () => { tooltip.hidden = true; });
+    pointGroup.appendChild(circle);
+  });
+}
+
+drawChart('1w');
+ranges.forEach(button => button.addEventListener('click', () => {
+  ranges.forEach(x => x.classList.remove('active'));
+  button.classList.add('active');
+  drawChart(button.dataset.range);
+}));
+</script>
+{% endblock %}

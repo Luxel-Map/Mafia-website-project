@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="auth">
+  <h1>Login</h1>
+  <p class="auth-subtitle">Sign into your account.<br>Only admins have accounts, if you're a regular user there's no need to log in.</p>
+  <form method="post">
+    <label>Username<input type="text" name="username" placeholder="Username" autocomplete="username" required autofocus></label>
+    <label>Password<input type="password" name="password" placeholder="Password" autocomplete="current-password" required></label>
+    <button type="submit">Login</button>
+  </form>
+  {% with messages=get_flashed_messages() %}{% for m in messages %}<div class="flash">{{m}}</div>{% endfor %}{% endwith %}
+</div>
+{% endblock %}

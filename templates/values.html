@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Mafia Trading Value List{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Value List</h1>
+  <p>Browse item values, demand, supply, and stability.</p>
+</section>
+
+<div class="toolbar">
+  <input id="search" placeholder="🔍 Search items...">
+  <select id="stability">
+    <option value="">All Stability</option>
+    {% for x in stabilities %}<option>{{ x }}</option>{% endfor %}
+  </select>
+  <select id="rarity">
+    <option value="">All Rarity</option>
+    {% for x in rarities %}<option>{{ x }}</option>{% endfor %}
+  </select>
+  <select id="type">
+    <option value="">All Types</option>
+    {% for x in types %}<option>{{ x }}</option>{% endfor %}
+  </select>
+  <select id="sort">
+    <option value="value-desc">Value: High → Low</option>
+    <option value="value-asc">Value: Low → High</option>
+    <option value="name-asc">Name: A → Z</option>
+    <option value="name-desc">Name: Z → A</option>
+    <option value="updated">Recently Updated</option>
+  </select>
+</div>
+
+<div class="grid" id="grid">
+{% for item in items %}
+<article class="card"
+ data-name="{{ item.name|lower }}"
+ data-stability="{{ item.stability }}"
+ data-rarity="{{ item.rarity }}"
+ data-type="{{ item.type }}"
+ data-value="{{ item.value }}"
+ data-updated="{{ item.updated_at }}">
+  <a href="{{ url_for('item', slug=item.slug) }}" class="imagebox">
+    {% if item.image %}<img src="{{ item.image }}" alt="{{ item.name }}">{% else %}<div class="noimage">NO IMAGE</div>{% endif %}
+  </a>
+  <a class="item-name rarity-{{ item.rarity|lower }}" href="{{ url_for('item', slug=item.slug) }}">{{ item.name }}</a>
+  <div class="value">Value: <strong>{{ item.value|number }}</strong></div>
+  <div class="stats">
+    <div><b>Demand:</b><span>{{ item.demand }}</span></div>
+    <div><b>Supply:</b><span>{{ item.supply }}</span></div>
+    <div><b>Stability:</b><span class="stability-{{ item.stability|lower }}">{{ item.stability }}</span></div>
+  </div>
+</article>
+{% endfor %}
+</div>
+<div id="empty" class="empty" hidden>No items match your filters.</div>
+
+<script>
+const cards=[...document.querySelectorAll('.card')];
+const search=document.querySelector('#search'), stability=document.querySelector('#stability'),
+rarity=document.querySelector('#rarity'), type=document.querySelector('#type'), sort=document.querySelector('#sort'), grid=document.querySelector('#grid');
+function apply(){
+  const q=search.value.toLowerCase(), s=stability.value, r=rarity.value, t=type.value;
+  cards.forEach(c=>{
+    const ok=(!q||c.dataset.name.includes(q))&&(!s||c.dataset.stability===s)&&(!r||c.dataset.rarity===r)&&(!t||c.dataset.type===t);
+    c.hidden=!ok;
+  });
+  const visible=cards.filter(c=>!c.hidden);
+  visible.sort((a,b)=>{
+    if(sort.value==='value-asc') return +a.dataset.value-+b.dataset.value;
+    if(sort.value==='value-desc') return +b.dataset.value-+a.dataset.value;
+    if(sort.value==='name-asc') return a.dataset.name.localeCompare(b.dataset.name);
+    if(sort.value==='name-desc') return b.dataset.name.localeCompare(a.dataset.name);
+    return b.dataset.updated.localeCompare(a.dataset.updated);
+  }).forEach(c=>grid.appendChild(c));
+  document.querySelector('#empty').hidden=visible.length!==0;
+}
+[search,stability,rarity,type,sort].forEach(x=>x.addEventListener('input',apply));
+</script>
+{% endblock %}

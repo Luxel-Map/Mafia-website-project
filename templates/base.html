@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Mafia Value List{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='favicon.png') }}">
+<meta name="google-site-verification" content="9_s79dJLxSgVtXLCI0CTSzN_H2XPxor6bTSdZZ_lG8o" />
+</head>
+
+<body>
+
+<header class="topbar">
+
+  <a class="brand" href="{{ url_for('values') }}">
+    Mafia Trading's <span> Value List</span>
+  </a>
+
+  <!-- Desktop navigation -->
+  <nav class="desktop-nav">
+    <a href="{{ url_for('values') }}">Values</a>
+    <a href="{{ url_for('trade_calculator') }}">Trade Calculator</a>
+
+    <a class="discord-link" href="{{ discord_url }}" target="_blank" rel="noopener noreferrer">
+
+      <svg class="discord-icon" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path fill="#FFFFFF" d="m216.85634,16.5966c-16.57133,-7.75331 -34.29019,-13.3881 -52.81477,-16.5966c-2.27504,4.11318 -4.93294,9.6455 -6.76547,14.04644c-19.69209,-2.96145 -39.20313,-2.96145 -58.53307,0c-1.83218,-4.40094 -4.55044,-9.93326 -6.84583,-14.04644c-18.54458,3.2085 -36.28379,8.86399 -52.85513,16.63766c-33.42454,50.50885 -42.48538,99.76315 -37.95495,148.31806c22.16891,16.55519 43.65325,26.61198 64.77502,33.19286c5.21509,-7.17744 9.86623,-14.80724 13.87308,-22.84831c-7.63119,-2.89969 -14.94022,-6.47806 -21.84642,-10.63229c1.83217,-1.35738 3.62434,-2.77652 5.3558,-4.23671c42.12282,19.70193 87.89034,19.70193 129.50993,0c1.75182,1.46019 3.54364,2.87933 5.3558,4.23671c-6.92653,4.17459 -14.25558,7.75296 -21.88678,10.653c4.00685,8.02037 8.638,15.67087 13.87308,22.84796c21.14212,-6.58087 42.64641,-16.63731 64.81532,-33.21321c5.31581,-56.28752 -9.08086,-105.08948 -38.0556,-148.35912zm-131.38246,118.49829c-12.64484,0 -23.01466,-11.80474 -23.01466,-26.17999c0,-14.37525 10.14838,-26.20034 23.01466,-26.20034c12.86663,0 23.23608,11.80437 23.01466,26.20034c0.02,14.37525 -10.14803,26.17999 -23.01466,26.17999zm85.05136,0c-12.64485,0 -23.01465,-11.80474 -23.01465,-26.17999c0,-14.37525 10.14801,-26.20034 23.01465,-26.20034c12.86629,0 23.23608,11.80437 23.01465,26.20034c0,14.37525 -10.14836,26.17999 -23.01465,26.17999z"/>
+      </svg>
+
+      <span>Join Discord</span>
+    </a>
+
+    {% if session.get('admin') %}
+      <a href="{{ url_for('admin') }}">Dashboard</a>
+    {% endif %}
+
+    {% if session.get('root_admin') %}
+      <a href="{{ url_for('root_admin') }}">Root Admin</a>
+    {% endif %}
+
+    {% if session.get('account_id') %}
+      <a href="{{ url_for('change_password') }}">Change Password</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+  </nav>
+
+  <!-- Mobile hamburger -->
+  <button
+    class="mobile-menu-button"
+    type="button"
+    aria-label="Open menu"
+    aria-expanded="false"
+    aria-controls="mobile-nav"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+</header>
+
+<!-- Mobile navigation -->
+<nav class="mobile-nav" id="mobile-nav">
+
+  <a href="{{ url_for('values') }}">Values</a>
+
+  <a href="{{ url_for('trade_calculator') }}">
+    Trade Calculator
+  </a>
+
+  <a class="discord-link" href="{{ discord_url }}" target="_blank" rel="noopener noreferrer">
+    <svg class="discord-icon" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path fill="#FFFFFF" d="m216.85634,16.5966c-16.57133,-7.75331 -34.29019,-13.3881 -52.81477,-16.5966c-2.27504,4.11318 -4.93294,9.6455 -6.76547,14.04644c-19.69209,-2.96145 -39.20313,-2.96145 -58.53307,0c-1.83218,-4.40094 -4.55044,-9.93326 -6.84583,-14.04644c-18.54458,3.2085 -36.28379,8.86399 -52.85513,16.63766c-33.42454,50.50885 -42.48538,99.76315 -37.95495,148.31806c22.16891,16.55519 43.65325,26.61198 64.77502,33.19286c5.21509,-7.17744 9.86623,-14.80724 13.87308,-22.84831c-7.63119,-2.89969 -14.94022,-6.47806 -21.84642,-10.63229c1.83217,-1.35738 3.62434,-2.77652 5.3558,-4.23671c42.12282,19.70193 87.89034,19.70193 129.50993,0c1.75182,1.46019 3.54364,2.87933 5.3558,4.23671c-6.92653,4.17459 -14.25558,7.75296 -21.88678,10.653c4.00685,8.02037 8.638,15.67087 13.87308,22.84796c21.14212,-6.58087 42.64641,-16.63731 64.81532,-33.21321c5.31581,-56.28752 -9.08086,-105.08948 -38.0556,-148.35912zm-131.38246,118.49829c-12.64484,0 -23.01466,-11.80474 -23.01466,-26.17999c0,-14.37525 10.14838,-26.20034 23.01466,-26.20034c12.86663,0 23.23608,11.80437 23.01466,26.20034c0.02,14.37525 -10.14803,26.17999 -23.01466,26.17999zm85.05136,0c-12.64485,0 -23.01465,-11.80474 -23.01465,-26.17999c0,-14.37525 10.14801,-26.20034 23.01465,-26.20034c12.86629,0 23.23608,11.80437 23.01465,26.20034c0,14.37525 -10.14836,26.17999 -23.01465,26.17999z"/>
+    </svg>
+    <span>Join Discord</span>
+  </a>
+
+  {% if session.get('admin') %}
+    <a href="{{ url_for('admin') }}">Dashboard</a>
+  {% endif %}
+
+  {% if session.get('root_admin') %}
+    <a href="{{ url_for('root_admin') }}">Root Admin</a>
+  {% endif %}
+
+  {% if session.get('account_id') %}
+    <a href="{{ url_for('change_password') }}">Change Password</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  {% else %}
+    <a href="{{ url_for('login') }}">Login</a>
+  {% endif %}
+
+</nav>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const button = document.querySelector(".mobile-menu-button");
+  const menu = document.querySelector("#mobile-nav");
+
+  if (!button || !menu) return;
+
+  button.addEventListener("click", function () {
+    const isOpen = menu.classList.toggle("open");
+
+    button.classList.toggle("active", isOpen);
+    button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    button.setAttribute(
+      "aria-label",
+      isOpen ? "Close menu" : "Open menu"
+    );
+  });
+
+  menu.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      menu.classList.remove("open");
+      button.classList.remove("active");
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-label", "Open menu");
+    });
+  });
+});
+</script>
+
+</body>
+</html>

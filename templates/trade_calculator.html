@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+{% block title %}Mafia Trade Calculator{% endblock %}
+{% block content %}
+<section class="trade-page">
+  <div class="page-heading trade-heading">
+    <div>
+      <h1>Trade Calculator</h1>
+      <p>Click a side, then click an item below to add it to that side.</p>
+    </div>
+  </div>
+
+  <div class="trade-layout" aria-label="Trade sides">
+    <section class="trade-side active-side" data-side="left" tabindex="0" role="button" aria-pressed="true" aria-label="Select left trade side">
+      <div class="trade-side-head">
+        <div>
+          <span class="trade-side-label">Your Offer</span>
+          <span id="left-count">0 items</span>
+        </div>
+        <strong id="left-total">0</strong>
+      </div>
+      <div id="left-items" class="trade-items empty-trade">Click an item below to add it here.</div>
+    </section>
+
+    <section class="trade-side" data-side="right" tabindex="0" role="button" aria-pressed="false" aria-label="Select right trade side">
+      <div class="trade-side-head">
+        <div>
+          <span class="trade-side-label">Their Offer</span>
+          <span id="right-count">0 items</span>
+        </div>
+        <strong id="right-total">0</strong>
+      </div>
+      <div id="right-items" class="trade-items empty-trade">Click an item below to add it here.</div>
+    </section>
+  </div>
+
+  <div class="trade-result" id="trade-result" aria-live="polite">
+    <span class="trade-result-icon" aria-hidden="true">↗</span>
+    <strong id="trade-result-text">Fair trade</strong>
+  </div>
+
+  <div class="trade-actions">
+    <button class="button secondary" id="swap-all" type="button">⇄&nbsp; Swap</button>
+    <button class="button secondary" id="clear-all" type="button">✕&nbsp; Clear</button>
+  </div>
+
+  <section class="trade-catalog">
+    <div class="catalog-toolbar">
+      <input id="trade-search" class="catalog-left" type="search" placeholder="Add items to request" autocomplete="off" aria-label="Search items">
+      <select id="trade-sort" aria-label="Sort items" class="catalog-center">
+        <option value="value-desc">Value ↓</option>
+        <option value="value-asc">Value ↑</option>
+        <option value="supply-desc">Supply ↓</option>
+        <option value="supply-asc">Supply ↑</option>
+        <option value="name">A-Z</option>
+      </select>
+      <button id="stability-toggle" class="catalog-toggle active" type="button" aria-pressed="true">Stability</button>
+    </div>
+    <div class="catalog-meta">
+      <span id="selected-side-label">Click a side above, then choose items</span>
+      <span id="catalog-count">{{ items|length }} items</span>
+    </div>
+    <div id="catalog" class="catalog-grid"></div>
+  </section>
+</section>
+
+<script>
+const items = {{ items|tojson }};
+const state = { left: {}, right: {} };
+let selectedSide = 'left';
+let showStability = true;
+
+const search = document.querySelector('#trade-search');
+const sort = document.querySelector('#trade-sort');
+const catalog = document.querySelector('#catalog');
+
+function n(v) { return Number(v) || 0; }
+function money(v) { return Math.round(v).toLocaleString(); }
+function supplyNumber(v) {
+  const match = String(v ?? '').replace(/,/g, '').match(/\d+(?:\.\d+)?/);
+  return match ? Number(match[0]) : 0;
+}
+function itemById(id) { return items.find(x => x.id === Number(id)); }
+function total(side) {
+  return Object.entries(state[side]).reduce((sum, [id, qty]) => {
+    const item = itemById(id);
+    return sum + (item ? n(item.value) * qty : 0);
+  }, 0);
+}
+function count(side) {
+  return Object.values(state[side]).reduce((sum, qty) => sum + qty, 0);
+}
+function add(side, id) {
+  state[side][id] = (state[side][id] || 0) + 1;
+  render();
+}
+function removeOne(side, id) {
+  if (!state[side][id]) return;
+  state[side][id] -= 1;
+  if (state[side][id] <= 0) delete state[side][id];
+  render();
+}
+function selectSide(side) {
+  selectedSide = side;
+  document.querySelectorAll('.trade-side').forEach(el => {
+    const active = el.dataset.side === side;
+    el.classList.toggle('active-side', active);
+    el.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  document.querySelector('#selected-side-label').textContent =
+    `Adding to ${side === 'left' ? 'your offer' : 'their offer'}`;
+}
+function stabilityClass(value) {
+  return String(value || '').toLowerCase().replace(/\s+/g, '-');
+}
+  
+  function rarityClass(value) {
+    return String(value || '').toLowerCase().replace(/\s+/g, '-');
+  }
+  
+function renderSide(side) {
+  const el = document.querySelector(`#${side}-items`);
+  const entries = Object.entries(state[side]);
+  el.innerHTML = '';
+
+  if (!entries.length) {
+    el.className = 'trade-items empty-trade';
+    el.textContent = 'Click an item below to add it here.';
+    return;
+  }
+
+  el.className = 'trade-items';
+  entries.forEach(([id, qty]) => {
+    const item = itemById(id);
+    if (!item) return;
+    const card = document.createElement('div');
+    card.className = `offer-card rarity-${rarityClass(item.rarity)}`;
+    card.title = `Click this item to remove one ${item.name}`;
+    card.innerHTML = `
+      <span class="offer-card-icon rarity-${rarityClass(item.rarity)}">${item.image ? `<img src="${item.image}" alt="">` : '◆'}</span>
+      <span class ="rarity-${rarityClass(item.rarity)}"><strong>${item.name}</strong></span>
+      <span class="offer-card-value">${money(item.value * qty)}</span>
+      ${showStability ? `<span class="stability ${stabilityClass(item.stability)}">${item.stability}</span>` : ''}
+      <span class="qty-controls" aria-label="Quantity controls">
+        <button type="button" class="qty-minus" aria-label="Remove one ${item.name}">−</button>
+        <input class="qty-input" type="number" min="1" step="1" inputmode="numeric" value="${qty}" aria-label="Quantity of ${item.name}">
+        <button type="button" class="qty-plus" aria-label="Add one ${item.name}">+</button>
+      </span>`;
+    card.addEventListener('click', event => {
+      if (event.target.closest('.qty-controls')) return;
+      removeOne(side, item.id);
+    });
+    card.querySelector('.qty-minus').addEventListener('click', event => {
+      event.stopPropagation();
+      removeOne(side, item.id);
+    });
+    card.querySelector('.qty-plus').addEventListener('click', event => {
+      event.stopPropagation();
+      add(side, item.id);
+    });
+    card.querySelector('.qty-input').addEventListener('click', event => event.stopPropagation());
+    card.querySelector('.qty-input').addEventListener('change', event => {
+      event.stopPropagation();
+      const value = Math.max(1, Math.floor(Number(event.target.value) || 1));
+      state[side][item.id] = value;
+      render();
+    });
+    el.appendChild(card);
+  });
+}
+
+function renderCatalog() {
+  const q = search.value.trim().toLowerCase();
+  let list = items.filter(x => x.name.toLowerCase().includes(q));
+  const mode = sort.value;
+
+  list.sort((a, b) => {
+    if (mode === 'value-asc') return n(a.value) - n(b.value);
+    if (mode === 'supply-desc') return supplyNumber(b.supply) - supplyNumber(a.supply);
+    if (mode === 'supply-asc') return supplyNumber(a.supply) - supplyNumber(b.supply);
+    if (mode === 'name') return a.name.localeCompare(b.name);
+    return n(b.value) - n(a.value);
+  });
+
+  catalog.innerHTML = '';
+  document.querySelector('#catalog-count').textContent = `${list.length} items`;
+
+  if (!list.length) {
+    const empty = document.createElement('div');
+    empty.className = 'catalog-empty';
+    empty.textContent = 'No items found.';
+    catalog.appendChild(empty);
+    return;
+  }
+
+  list.forEach(item => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `catalog-card rarity-${rarityClass(item.rarity)}`;
+    card.title = `Add ${item.name} to ${selectedSide === 'left' ? 'Your offer' : 'Their offer'}`;
+    card.innerHTML = `
+      <span class="catalog-icon">${item.image ? `<img src="${item.image}" alt="">` : '◆'}</span>
+      <strong>${item.name}</strong>
+      <span class="catalog-value">${money(item.value)}</span>
+      ${showStability ? `<span class="stability ${stabilityClass(item.stability)}">${item.stability}</span>` : ''}`;
+    card.addEventListener('click', () => add(selectedSide, item.id));
+    catalog.appendChild(card);
+  });
+}
+
+function render() {
+  renderSide('left');
+  renderSide('right');
+  renderCatalog();
+
+  const left = total('left');
+  const right = total('right');
+  document.querySelector('#left-total').textContent = money(left);
+  document.querySelector('#right-total').textContent = money(right);
+
+  const leftCount = count('left');
+  const rightCount = count('right');
+  document.querySelector('#left-count').textContent = `${leftCount} item${leftCount === 1 ? '' : 's'}`;
+  document.querySelector('#right-count').textContent = `${rightCount} item${rightCount === 1 ? '' : 's'}`;
+
+  const result = document.querySelector('#trade-result');
+  const resultText = document.querySelector('#trade-result-text');
+  const resultIcon = document.querySelector('.trade-result-icon');
+  result.classList.remove('win', 'lose', 'fair');
+
+  if (left === right) {
+    result.classList.add('fair');
+    resultIcon.textContent = '≈';
+    resultText.textContent = 'Fair trade';
+  } else if (left > right) {
+    result.classList.add('lose');
+    resultIcon.textContent = '↘';
+    resultText.textContent = `You lose: -${money(left - right)} (${money(Math.round((right / left-1) * 100))}%)`;
+  } else {
+    result.classList.add('win');
+    resultIcon.textContent = '↗';
+    resultText.textContent = `You win: +${money(right - left)} (+${left === 0 ? 'θ' : money(Math.round((right / left-1) * 100))}%)`;
+  }
+}
+
+document.querySelectorAll('.trade-side').forEach(side => {
+  const choose = () => selectSide(side.dataset.side);
+  side.addEventListener('click', event => {
+    if (event.target.closest('.offer-card')) return;
+    choose();
+  });
+  side.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      choose();
+    }
+  });
+});
+
+search.addEventListener('input', renderCatalog);
+sort.addEventListener('change', renderCatalog);
+document.querySelector('#stability-toggle').addEventListener('click', event => {
+  showStability = !showStability;
+  event.currentTarget.classList.toggle('active', showStability);
+  event.currentTarget.setAttribute('aria-pressed', showStability ? 'true' : 'false');
+  render();
+});
+document.querySelector('#swap-all').addEventListener('click', () => {
+  const temp = state.left;
+  state.left = state.right;
+  state.right = temp;
+  selectedSide = selectedSide === 'left' ? 'right' : 'left';
+  selectSide(selectedSide);
+  render();
+});
+document.querySelector('#clear-all').addEventListener('click', () => {
+  state.left = {};
+  state.right = {};
+  render();
+});
+
+selectSide('left');
+render();
+</script>
+{% endblock %}
