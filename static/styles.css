@@ -19,11 +19,6 @@
 
 		/* Borders */
 		--border-color: #2a374b;
-		--border-subtle: #243044;
-		--border-input: #26364e;
-		--border-panel: #25354b;
-		--border-raised: #34445d;
-		--border-divider: #202d42;
 
 		/* Text */
 		--text-primary: #e9eef8;
@@ -84,7 +79,7 @@ a {
 
 .topbar {
 		height: 72px;
-		border-bottom: 1px solid var(--border-subtle);
+		border-bottom: 1px solid var(--border-color);
 		background: var(--bg-header);
 		display: flex;
 		align-items: center;
@@ -169,7 +164,7 @@ main {
 .editor select,
 .editor textarea {
 		background: var(--bg-input);
-		border: 1px solid var(--border-input);
+		border: 1px solid var(--border-color);
 		color: #eef3fb;
 		border-radius: 10px;
 		padding: 12px 14px;
@@ -207,14 +202,14 @@ main {
 
 .card:hover {
 		transform: translateY(-2px);
-		border-color: #3c4d67;
+		border-color: var(--border-color);
 }
 
 .imagebox {
 		height: 160px;
 		border-radius: 12px;
 		background: var(--bg-deep);
-		border: 1px solid #1b283b;
+		border: 1px solid var(--border-color);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -255,7 +250,7 @@ main {
 
 .stats {
 		background: var(--bg-deep);
-		border: 1px solid #17243a;
+		border: 1px solid var(--border-color);
 		border-radius: 9px;
 		padding: 8px 7px;
 }
@@ -412,7 +407,7 @@ main {
 		width: 96px;
 		height: 96px;
 		background: var(--bg-deep);
-		border: 1px solid #202d42;
+		border: 1px solid var(--border-color);
 		border-radius: 12px;
 		display: flex;
 		align-items: center;
@@ -483,7 +478,7 @@ main {
 .tag {
 		display: inline-flex;
 		align-items: center;
-		border: 1px solid #31405a;
+		border: 1px solid var(--border-color);
 		background: var(--bg-raised);
 		border-radius: 6px;
 		padding: 3px 9px;
@@ -517,7 +512,7 @@ main {
 }
 
 .detail-tab {
-		border: 1px solid var(--border-raised);
+		border: 1px solid var(--border-color);
 		background: var(--bg-raised);
 		color: #9daabd;
 		border-radius: 11px;
@@ -529,7 +524,7 @@ main {
 
 .detail-tab:hover {
 		color: var(--text-primary);
-		border-color: #45566f;
+		border-color: var(--border-color);
 }
 
 .detail-tab.active {
@@ -568,7 +563,7 @@ main {
 
 .range {
 		background: var(--bg-control);
-		border: 1px solid var(--border-raised);
+		border: 1px solid var(--border-color);
 		color: #d1d8e3;
 		border-radius: 5px;
 		padding: 6px 11px;
@@ -591,7 +586,7 @@ main {
 		position: relative;
 		height: 330px;
 		background: var(--bg-chart);
-		border: 1px solid #17243a;
+		border: 1px solid var(--border-color);
 		border-radius: 9px;
 		overflow: hidden;
 }
@@ -643,7 +638,7 @@ main {
 		pointer-events: none;
 		min-width: 115px;
 		padding: 8px 10px;
-		border: 1px solid var(--border-raised);
+		border: 1px solid var(--border-color);
 		border-radius: 8px;
 		background: #101b2c;
 		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -672,7 +667,7 @@ main {
 		width: max-content;
 		margin: 16px 0 0 auto;
 		background: #182436;
-		border: 1px solid var(--border-raised);
+		border: 1px solid var(--border-color);
 		border-radius: 11px;
 		padding: 10px 18px;
 		font-weight: 800;
@@ -776,7 +771,7 @@ button {
 		object-fit: contain;
 		background: var(--bg-deep);
 		border-radius: 10px;
-		border: 1px solid var(--border-input);
+		border: 1px solid var(--border-color);
 }
 
 
@@ -803,7 +798,7 @@ button {
 }
 
 .admin-search input:focus {
-		border-color: #3a526f;
+		border-color: var(--border-color);
 }
 
 .admin-search span {
@@ -855,7 +850,7 @@ button {
 		align-items: center;
 		gap: 15px;
 		padding: 10px 14px;
-		border-bottom: 1px solid var(--border-divider);
+		border-bottom: 1px solid var(--border-color);
 }
 
 .admin-row:last-child {
@@ -918,13 +913,13 @@ button {
 		min-height: 205px;
 		cursor: pointer;
 		background: var(--bg-card);
-		border: 1px solid #25354b;
+		border: 1px solid var(--border-color);
 		border-radius: 14px;
 		transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .trade-side:hover {
-		border-color: #3a4d68;
+		border-color: var(--border-color);
 }
 
 .trade-side:focus-visible {
@@ -992,7 +987,7 @@ button {
 		width: 132px;
 		min-height: 160px;
 		padding: 10px 8px;
-		border: 1px solid var(--border-input);
+		border: 1px solid var(--border-color);
 		background: var(--bg-raised-alt);
 		border-radius: 10px;
 		color: #eef3fb;
@@ -1010,7 +1005,7 @@ button {
 }
 
 .offer-card:hover {
-		border-color: #3b4f6b;
+		border-color: var(--border-color);
 }
 
 .offer-card-icon {
@@ -1059,7 +1054,7 @@ button {
 		height: 26px;
 		padding: 0;
 		background: #24344a;
-		border: 1px solid #34465f;
+		border: 1px solid var(--border-color);
 		color: #eef3fb;
 		border-radius: 6px;
 		font-weight: 900;
@@ -1077,7 +1072,7 @@ button {
 		padding: 0 4px;
 		text-align: center;
 		background: #0f1827;
-		border: 1px solid #34465f;
+		border: 1px solid var(--border-color);
 		color: #eef3fb;
 		border-radius: 6px;
 		font-size: 11px;
@@ -1148,7 +1143,7 @@ button {
 		max-width: 100%;
 		margin: 18px auto 16px;
 		padding: 8px 16px;
-		border: 1px solid #344258;
+		border: 1px solid var(--border-color);
 		border-radius: 999px;
 		background: var(--bg-raised);
 		display: flex;
@@ -1176,7 +1171,7 @@ button {
 }
 
 .trade-result.fair {
-		border-color: #344258;
+		border-color: var(--border-color);
 		background: var(--bg-raised);
 		color: #e5eaf2;
 }
@@ -1207,7 +1202,7 @@ button {
 .catalog-toolbar input,
 .catalog-toolbar select {
 		background: var(--bg-input);
-		border: 1px solid var(--border-input);
+		border: 1px solid var(--border-color);
 		color: #eef3fb;
 		border-radius: 10px;
 		padding: 12px 14px;
@@ -1216,12 +1211,12 @@ button {
 
 .catalog-toolbar input:focus,
 .catalog-toolbar select:focus {
-		border-color: #3a526f;
+		border-color: var(--border-color);
 }
 
 .catalog-toggle {
 		background: #1b2a40;
-		border: 1px solid #2d3f58;
+		border: 1px solid var(--border-color);
 		color: #dbe5f1;
 		border-radius: 8px;
 		padding: 10px 13px;
@@ -1259,7 +1254,7 @@ button {
 		min-width: 0;
 		min-height: 145px;
 		padding: 12px 8px 10px;
-		border: 1px solid #25354b;
+		border: 1px solid var(--border-color);
 		background: var(--bg-raised-alt);
 		border-radius: 10px;
 		color: #eef3fb;
@@ -1272,7 +1267,7 @@ button {
 }
 
 .catalog-card:hover {
-		border-color: #3b4f6b;
+		border-color: var(--border-color);
 		transform: translateY(-1px);
 }
 
@@ -1348,7 +1343,7 @@ button {
 .account-create-form input,
 .inline-password input {
 		background: var(--bg-input);
-		border: 1px solid var(--border-input);
+		border: 1px solid var(--border-color);
 		color: #eef3fb;
 		border-radius: 10px;
 		padding: 11px 12px;
@@ -1368,7 +1363,7 @@ button {
 }
 
 .account-table {
-		border: 1px solid #24344a;
+		border: 1px solid var(--border-color);
 		border-radius: 12px;
 		overflow: hidden;
 }
@@ -1379,7 +1374,7 @@ button {
 		align-items: center;
 		gap: 10px;
 		padding: 12px 14px;
-		border-bottom: 1px solid var(--border-divider);
+		border-bottom: 1px solid var(--border-color);
 }
 
 .account-row:last-child {
@@ -1458,7 +1453,7 @@ button {
 }
 
 .audit-table {
-		border: 1px solid #24344a;
+		border: 1px solid var(--border-color);
 		border-radius: 12px;
 		overflow: auto;
 }
@@ -1468,7 +1463,7 @@ button {
 		align-items: center;
 		gap: 10px;
 		padding: 11px 13px;
-		border-bottom: 1px solid var(--border-divider);
+		border-bottom: 1px solid var(--border-color);
 		min-width: 920px;
 }
 
@@ -1682,7 +1677,7 @@ button {
 				width: 100%;
 				box-sizing: border-box;
 				background: var(--bg-header);
-				border-bottom: 1px solid var(--border-subtle);
+				border-bottom: 1px solid var(--border-color);
 				padding: 6px 0 10px;
 		}
 
