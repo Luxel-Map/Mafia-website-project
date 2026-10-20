@@ -257,43 +257,53 @@ main {
 /* Rarity colors */
 
 .rarity-basic {
-		color: #a6a6a6;
+		--rarity-color: #a6a6a6;
+		color: var(--rarity-color);
 }
 
 .rarity-enhanced {
-		color: #4b8cff;
+		--rarity-color: #4b8cff;
+		color: var(--rarity-color);
 }
 
 .rarity-elite {
-		color: #ff5cc8;
+		--rarity-color: #ff5cc8;
+		color: var(--rarity-color);
 }
 
 .rarity-common {
-		color: #ffe52e;
+		--rarity-color: #ffe52e;
+		color: var(--rarity-color);
 }
 
 .rarity-uncommon {
-		color: #45e36f;
+		--rarity-color: #45e36f;
+		color: var(--rarity-color);
 }
 
 .rarity-rare {
-		color: #5ca8ff;
+		--rarity-color: #5ca8ff;
+		color: var(--rarity-color);
 }
 
 .rarity-epic {
-		color: #b46cff;
+		--rarity-color: #b46cff;
+		color: var(--rarity-color);
 }
 
 .rarity-legendary {
-		color: #ff9d2e;
+		--rarity-color: #ff9d2e;
+		color: var(--rarity-color);
 }
 
 .rarity-limited {
-		color: #ff2bd6;
+		--rarity-color: #ff2bd6;
+		color: var(--rarity-color);
 }
 
 .rarity-seasonal {
-		color: #ff8a24;
+		--rarity-color: #ff8a24;
+		color: var(--rarity-color);
 }
 
 
@@ -940,7 +950,7 @@ button {
 		width: 132px;
 		min-height: 160px;
 		padding: 10px 8px;
-		border: 1px solid var(--border-color);
+		border: 1px solid var(--rarity-color, var(--border-color));
 		background: var(--bg-color);
 		border-radius: 10px;
 		color: var(--text);
@@ -958,7 +968,7 @@ button {
 }
 
 .offer-card:hover {
-		border-color: var(--border-color);
+		border-color: var(--rarity-color, var(--border-color));
 }
 
 .offer-card-icon {
@@ -1219,7 +1229,7 @@ button {
 		min-width: 0;
 		min-height: 145px;
 		padding: 12px 8px 10px;
-		border: 1px solid var(--border-color);
+		border: 1px solid var(--rarity-color, var(--border-color));
 		background: var(--bg-color);
 		border-radius: 10px;
 		color: var(--text);
@@ -1232,7 +1242,7 @@ button {
 }
 
 .catalog-card:hover {
-		border-color: var(--border-color);
+		border-color: var(--rarity-color, var(--border-color));
 		transform: translateY(-1px);
 }
 
