@@ -885,6 +885,7 @@ button {
 /* Trade calculator */
 
 .trade-page {
+		--trade-card-width: 132px;
 		max-width: 1180px;
 		margin: 0 auto;
 		padding-bottom: 60px;
@@ -984,7 +985,7 @@ button {
 /* Trade offer cards */
 
 .offer-card {
-		width: 132px;
+		width: var(--trade-card-width);
 		min-height: 160px;
 		padding: 10px 8px;
 		border: 1px solid var(--rarity-color, var(--border-color));
@@ -1261,11 +1262,12 @@ button {
 
 .catalog-grid {
 		display: grid;
-		grid-template-columns: repeat(5, minmax(0, 1fr));
+		grid-template-columns: repeat(auto-fill, var(--trade-card-width));
 		gap: 12px;
 }
 
 .catalog-card {
+		width: var(--trade-card-width);
 		min-width: 0;
 		min-height: 145px;
 		padding: 12px 8px 10px;
@@ -1579,12 +1581,6 @@ button {
 		}
 }
 
-@media (max-width: 1000px) {
-		.catalog-grid {
-				grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-}
-
 @media (max-width: 900px) {
 		.grid {
 				grid-template-columns: repeat(3, 1fr);
@@ -1632,10 +1628,6 @@ button {
 		.catalog-toggle {
 				grid-column: 1 / -1;
 				justify-self: start;
-		}
-
-		.catalog-grid {
-				grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 
 		.trade-result {
@@ -1836,12 +1828,8 @@ button {
 				grid-column: auto;
 		}
 
-		.catalog-grid {
-				grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.offer-card {
-				width: 118px;
+		.trade-page {
+				--trade-card-width: 118px;
 		}
 
 		.trade-side-head {
