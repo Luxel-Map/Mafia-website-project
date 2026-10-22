@@ -3,24 +3,24 @@
 {% block content %}
 <section class="hero">
   <h1>Value List</h1>
-  <p>Browse item values, demand, supply, and stability.</p>
+  <p>Browse items, or click one to examine it.</p>
 </section>
 
 <div class="toolbar">
-  <input id="search" class="catalog-left" placeholder="🔍 Search items...">
-  <select id="stability">
+  <input id="search" class="catalog-left toolbar-left" placeholder="Search items...">
+  <select id="stability" class="toolbar-center">
     <option value="">All Stability</option>
     {% for x in stabilities %}<option>{{ x }}</option>{% endfor %}
   </select>
-  <select id="rarity">
+  <select id="rarity" class="toolbar-center">
     <option value="">All Rarity</option>
     {% for x in rarities %}<option>{{ x }}</option>{% endfor %}
   </select>
-  <select id="type">
+  <select id="type" class="toolbar-center">
     <option value="">All Types</option>
     {% for x in types %}<option>{{ x }}</option>{% endfor %}
   </select>
-  <select id="sort">
+  <select id="sort" class="toolbar-right">
     <option value="value-desc">Value: High → Low</option>
     <option value="value-asc">Value: Low → High</option>
     <option value="name-asc">Name: A → Z</option>
@@ -31,7 +31,7 @@
 
 <div class="grid" id="grid">
 {% for item in items %}
-<article class="card"
+<article class="card rarity-{{ item.rarity|lower }}"
  data-name="{{ item.name|lower }}"
  data-stability="{{ item.stability }}"
  data-rarity="{{ item.rarity }}"
