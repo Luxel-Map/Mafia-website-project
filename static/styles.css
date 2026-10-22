@@ -160,6 +160,12 @@ main {
 		color-scheme: dark;
 }
 
+input::placeholder,
+textarea::placeholder {
+		color: var(--muted);
+		opacity: 1;
+}
+
 .toolbar .toolbar-left {
 		border-radius: 10px 0 0 10px;
 }
